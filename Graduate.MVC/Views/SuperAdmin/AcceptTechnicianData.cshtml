@@ -1,0 +1,71 @@
+﻿@model List<Graduate.Application.Contracts.Techinican.TechinicanResponse>
+
+<h2>الفنيون في انتظار القبول</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>الاسم</th>
+            <th>المهارة</th>
+            <th>الخبرة</th>
+            <th>المدينة</th>
+            <th>الإجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var tech in Model)
+    {
+        <tr>
+            <td>@tech.FullName</td>
+            <td>@tech.SkillDescription</td>
+            <td>@tech.ExperienceYears سنوات</td>
+            <td>@tech.Location</td>
+            <td>
+                <form asp-action="AcceptTechnicianData" method="post" style="display:inline;">
+                    <input type="hidden" name="id" value="@tech.Id" />
+                    <button type="submit" class="btn btn-success">قبول</button>
+                </form>
+                <form asp-action="RejectTechnicianData" method="post" style="display:inline; margin-left:5px;">
+                    <input type="hidden" name="id" value="@tech.Id" />
+                    <button type="submit" class="btn btn-danger">رفض</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+
+<style>
+    h2 {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        color: #0d6efd;
+    }
+
+    .card-text {
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+    .btn-success {
+        font-weight: 600;
+    }
+
+    .badge {
+        font-size: 0.85rem;
+    }
+</style>

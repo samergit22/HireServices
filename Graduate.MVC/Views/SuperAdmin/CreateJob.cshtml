@@ -1,0 +1,28 @@
+﻿@model Graduate.Application.Contracts.Job.JobRequest
+
+@{
+    ViewData["Title"] = "إضافة وظيفة جديدة";
+}
+
+<h2 class="mb-4">@ViewData["Title"]</h2>
+
+<form asp-action="CreateJob" method="post" class="w-50">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">اسم الوظيفة</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Dscription" class="form-label">الوصف</label>
+        <textarea asp-for="Dscription" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Dscription" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">إضافة</button>
+    <a asp-action="ManageJobs" class="btn btn-secondary ms-2">إلغاء</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

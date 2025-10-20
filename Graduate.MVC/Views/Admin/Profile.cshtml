@@ -1,0 +1,42 @@
+﻿@model Graduate.Application.Contracts.Admin.UserProfileViewModel
+
+<div class="container mt-4">
+    <h2>الملف الشخصي</h2>
+
+    <div class="card p-3 mt-3">
+        <h4>المعلومات الشخصية</h4>
+        <p><strong>الاسم:</strong> @Model.Name</p>
+        <p><strong>البريد الإلكتروني:</strong> @Model.Email</p>
+        <p><strong>الأدوار:</strong> @string.Join(", ", Model.Roles)</p>
+    </div>
+
+    <div class="card p-3 mt-4">
+        <h4>الإجراءات المتاحة</h4>
+        <ul>
+            @foreach (var action in Model.AvailableActions)
+            {
+                <li>@action</li>
+            }
+        </ul>
+    </div>
+
+    <div class="card p-3 mt-4">
+        <h4>آخر الأنشطة</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>اسم الوظيفة</th>
+                    <th>تاريخ الإضافة</th>>
+            </thead>
+            <tbody>
+                @foreach (var job in Model.RecentActivities)
+                {
+                    <tr>
+                        <td>@job.Name</td>
+                     
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

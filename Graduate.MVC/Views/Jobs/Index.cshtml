@@ -1,0 +1,28 @@
+﻿@using Graduate.Application.Contracts.Job
+@model IEnumerable<JobResponse>
+
+<h2>قائمة الوظائف</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>عنوان الوظيفة</th>
+            <th>وصف الوظيفة</th>
+            <th>إجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var job in Model)
+        {
+            <tr>
+                <td>@job.Name</td>
+                <td>@job.Dscription</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@job.Id" class="btn btn-info">عرض</a>
+                    <a asp-action="Edit" asp-route-id="@job.Id" class="btn btn-warning">تعديل</a>
+                    <a asp-action="Delete" asp-route-id="@job.Id" class="btn btn-danger">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

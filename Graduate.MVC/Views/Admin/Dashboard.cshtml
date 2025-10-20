@@ -1,0 +1,111 @@
+﻿@model Graduate.Application.Contracts.Admin.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    .dashboard-container {
+        margin: 30px auto;
+        max-width: 1200px;
+    }
+
+    .dashboard-card {
+        border-radius: 20px;
+        color: #fff;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease;
+    }
+
+        .dashboard-card:hover {
+            transform: scale(1.05);
+        }
+
+    .dashboard-icon {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-value {
+        font-size: 2.2rem;
+        font-weight: bold;
+    }
+
+    .dashboard-label {
+        font-size: 1.1rem;
+    }
+
+    .bg-users {
+        background-color: #007bff;
+    }
+
+    .bg-technicians {
+        background-color: #28a745;
+    }
+
+    .bg-jobs {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    .bg-reviews {
+        background-color: #17a2b8;
+    }
+
+    .bg-messages {
+        background-color: #dc3545;
+    }
+</style>
+<div class="row mb-4">
+    <div class="col-md-2">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">المستخدمين</h5>
+                <p class="card-text display-4">@Model.TotalUsers</p>
+                <a href="@Url.Action("AllUsers", "Admin")" class="btn btn-light btn-sm">عرض التفاصيل</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">الفنيين</h5>
+                <p class="card-text display-4">@Model.TotalTechnicians</p>
+                <a href="@Url.Action("Technicians", "Admin")" class="btn btn-light btn-sm">عرض التفاصيل</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">الوظائف</h5>
+                <p class="card-text display-4">@Model.TotalJobs</p>
+                <a href="@Url.Action("AllJobs", "Admin")" class="btn btn-light btn-sm">عرض التفاصيل</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">التقييمات</h5>
+                <p class="card-text display-4">@Model.TotalReviews</p>
+                <a href="@Url.Action("AllReviews", "Admin")" class="btn btn-light btn-sm">عرض التفاصيل</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+                <h5 class="card-title">الرسائل</h5>
+                <p class="card-text display-4">@Model.MessagesCount</p>
+                <a href="@Url.Action("AllMessages", "Admin")" class="btn btn-light btn-sm">عرض التفاصيل</a>
+            </div>
+        </div>
+    </div>
+</div>

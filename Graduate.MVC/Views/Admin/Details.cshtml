@@ -1,0 +1,18 @@
+﻿@model Graduate.Application.Contracts.User.UserResponse
+
+<h2>تفاصيل المستخدم</h2>
+
+<div class="card" style="width: 400px;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.FirstName @Model.LastName</h5>
+        <h6 class="card-subtitle mb-2 text-muted">@Model.Email</h6>
+        <p class="card-text">
+            الهوية الوطنية: @Model.NationalId <br />
+            رقم الهاتف: @Model.PhoneNumber <br />
+            تاريخ التسجيل: @Model.CreatedDate.ToString("yyyy-MM-dd") <br />
+            رقم الهاتف: @Model.PhoneNumber <br />
+            هل فني: @(Model.IsTechnician ? "نعم" : "لا")
+        </p>
+        <a href="@Url.Action("AllUsers", "Admin")" class="btn btn-secondary">عودة</a>
+    </div>
+</div>

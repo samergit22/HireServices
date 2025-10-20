@@ -1,0 +1,107 @@
+/* ⁄«„ */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa; /* ·Ê‰ Œ·›Ì… ›« Õ */
+    color: #212529;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ·÷»ÿ « Ã«Â «·‰’ Õ”» «··€… */
+[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir="ltr"] {
+    direction: ltr;
+    text-align: left;
+}
+
+/* —√” «·’›Õ… */
+header nav.navbar {
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #007bff;
+}
+
+    .navbar-brand:hover {
+        color: #0056b3;
+        text-decoration: none;
+    }
+
+/* ﬁ«∆„… «· ‰ﬁ· */
+.nav-link {
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+    .nav-link:hover,
+    .nav-link:focus {
+        color: #007bff;
+        text-decoration: underline;
+    }
+
+.navbar-nav .dropdown-menu {
+    min-width: 8rem;
+}
+
+    .navbar-nav .dropdown-menu a.dropdown-item {
+        color: #212529;
+    }
+
+        .navbar-nav .dropdown-menu a.dropdown-item:hover {
+            background-color: #e9ecef;
+            color: #007bff;
+        }
+
+/* √ÌﬁÊ‰… «·„” Œœ„ (·Ê «” ⁄„·  Bootstrap Icons √Ê Ì„ﬂ‰ﬂ  €ÌÌ—Â«) */
+.bi-person-circle {
+    font-size: 1.25rem;
+    vertical-align: middle;
+    margin-right: 0.3rem;
+}
+
+/* «·„Õ ÊÏ */
+main[role="main"] {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+}
+
+/* Õ«ÊÌ… «·„Õ ÊÏ */
+.container {
+    max-width: 1140px;
+}
+
+/*  –ÌÌ· «·’›Õ… */
+footer {
+    background-color: #fff;
+    box-shadow: 0 -2px 6px rgb(0 0 0 / 0.05);
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-top: auto;
+}
+
+    /* «·—Ê«»ÿ œ«Œ· «·›Ê — */
+    footer a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+        footer a:hover,
+        footer a:focus {
+            text-decoration: underline;
+        }
+
+/*  Õ”Ì‰«  „ Ã«Ê»… */
+@media (max-width: 767.98px) {
+    .navbar-nav.ms-auto {
+        margin-top: 10px;
+    }
+}

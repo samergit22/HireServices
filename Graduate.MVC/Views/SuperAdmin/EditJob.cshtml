@@ -1,0 +1,46 @@
+﻿@model Graduate.Application.Contracts.Job.JobResponse
+
+@{
+    var isEdit = Model?.Id != 0;
+    ViewData["Title"] = isEdit ? "تعديل الوظيفة" : "إضافة وظيفة جديدة";
+}
+<style>
+    form.w-50 {
+        max-width: 500px;
+    }
+
+    label.form-label {
+        font-weight: 600;
+    }
+
+    .text-danger {
+        font-size: 0.9rem;
+    }
+</style>
+
+<h2 class="mb-4">@ViewData["Title"]</h2>
+
+<form asp-action="@(isEdit ? "EditJob" : "CreateJob")" method="post" class="w-50">
+    @if (isEdit)
+    {
+        <input type="hidden" asp-for="Id" />
+    }
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">اسم الوظيفة</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Dscription" class="form-label">الوصف</label>
+        <textarea asp-for="Dscription" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Dscription" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">@(isEdit ? "تحديث" : "إضافة")</button>
+    <a asp-action="ManageJobs" class="btn btn-secondary ms-2">إلغاء</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

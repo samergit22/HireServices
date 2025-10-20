@@ -1,0 +1,25 @@
+﻿@model IEnumerable<Graduate.Data.Models.ContactMessage>
+<h2>جميع الرسائل</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>الاسم</th>
+            <th>البريد</th>
+            <th>الهاتف</th>
+            <th>الرسالة</th>
+            <th>التاريخ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var msg in Model)
+        {
+            <tr>
+                <td>@msg.Name</td>
+                <td>@msg.Email</td>
+                <td>@msg.Phone</td>
+                <td>@msg.Message</td>
+                <td>@msg.SentAt.ToLocalTime().ToString("g")</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Graduate.Application.Contracts.Techinican.TechinicanResponse>
+
+<h2>All Technicians</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Job Title</th>
+            <th>Status</th>
+            <th>UserName</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Skill Description</th>
+            <th>Experience Years</th>
+            <th>Location</th>
+            <th>Hourly Rate</th>
+            <th>National Image</th>
+        </tr>
+
+    </thead>
+    <tbody>
+        @foreach (var tech in Model)
+        {
+            <tr>
+                <td>@tech.Id</td>
+                <td>@tech.JobTitle</td>
+                <td>@tech.Status</td>
+                <td>@tech.UserName</td>
+                <td>@tech.FullName</td>
+                <td>@tech.Email</td>
+                <td>@tech.SkillDescription</td>
+                <td>@tech.ExperienceYears</td>
+                <td>@tech.Location</td>
+                <td>@tech.HourlyRateAtHire.ToString("C")</td> 
+                <td>
+                    @if (!string.IsNullOrEmpty(tech.NationalImage))
+                    {
+                        <img src="@Url.Content($"~/uploads/{tech.NationalImage}")" alt="National Image" style="width:100px; height:auto;" />
+                    }
+                    else
+                    {
+                        <span>No Image</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

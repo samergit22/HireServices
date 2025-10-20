@@ -1,0 +1,30 @@
+﻿@model List<Graduate.Data.Models.Notification>
+
+<h2>الإشعارات</h2>
+
+@if (!Model.Any())
+{
+    <p>لا توجد إشعارات جديدة.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var note in Model)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center @(note.IsRead ? "text-muted" : "fw-bold")">
+                <div>
+                    @note.Message
+                    <br />
+                    <small class="text-muted">@note.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd HH:mm")</small>
+                </div>
+                @if (!note.IsRead)
+                {
+                    <form asp-action="MarkAsRead" method="post">
+                        <input type="hidden" name="id" value="@note.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-success">تمت قراءته</button>
+                    </form>
+                }
+            </li>
+        }
+    </ul>
+}

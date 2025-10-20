@@ -1,0 +1,58 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<Graduate.Data.Models.User>
+@inject UserManager<Graduate.Data.Models.User> UserManager
+
+@{
+    ViewData["Title"] = "Admin List";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<h2>Admin List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>User Name</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            var isAdminOrSuperAdmin = UserManager.IsInRoleAsync(user, "Admin").Result || UserManager.IsInRoleAsync(user, "SuperAdmin").Result;
+
+            <tr>
+                <td>@user.UserName</td>
+                <td>@user.Email</td>
+                <td>
+                    @if (!isAdminOrSuperAdmin)
+                    {
+                        <a href="@Url.Action("PromoteToAdmin", new { userId = user.Id })" class="btn btn-success">Promote to Admin</a>
+                    }
+                    else if (isAdminOrSuperAdmin)
+                    {
+                        <a href="@Url.Action("DemoteToUser", new { userId = user.Id })" class="btn btn-warning">Demote to User</a>
+                    }
+                    else if (isAdminOrSuperAdmin)
+                    {
+                        <span>Super Admin - No changes allowed</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

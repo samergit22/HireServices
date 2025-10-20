@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "الرئيسية";
+}
+<link rel="stylesheet" href="~/css/home.css" />
+
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1>مرحبًا بك في HirePlatform</h1>
+        <p class="lead">نظام متكامل لإدارة الوظائف والتقارير للفنيين والمستخدمين.</p>
+        <a href="/Job/List" class="btn btn-primary btn-lg me-2">عرض الوظائف</a>
+        <a href="/Account/Login" class="btn btn-outline-primary btn-lg">تسجيل الدخول</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">آخر الوظائف</h5>
+                    <p class="card-text">استعرض أحدث الوظائف المتاحة وقم بالتقديم بسهولة.</p>
+                    <a href="/Job/List" class="btn btn-outline-secondary">عرض المزيد</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">تقارير وإحصائيات</h5>
+                    <p class="card-text">تابع أداء النظام والوظائف من خلال التقارير المفصلة.</p>
+                    <a href="/SuperAdmin/Dashboard" class="btn btn-outline-secondary">عرض التقارير</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">دعم المستخدمين</h5>
+                    <p class="card-text">هل تحتاج مساعدة؟ تواصل معنا عبر صفحة الدعم.</p>
+                    <a href="/Home/Contact" class="btn btn-outline-secondary">تواصل معنا</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

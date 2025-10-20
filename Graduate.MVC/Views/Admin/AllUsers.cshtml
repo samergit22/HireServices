@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Graduate.Application.Contracts.User.UserResponse>
+
+<h2>جميع المستخدمين</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>الاسم الاول</th>
+            <th> الاسم الثانى</th>
+            <th>البريد الإلكتروني</th>
+            <th>رقم الهاتف</th>
+            <th>تاريخ التسجيل</th>
+            <th>الإجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.FirstName</td>
+                <td>@user.LastName</td>
+                <td>@user.Email</td>
+                <td>@user.PhoneNumber</td> 
+                <td>@user.CreatedDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a href="@Url.Action("Details", "Admin", new { id = user.Id })" class="btn btn-primary btn-sm">عرض</a>
+                   
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,161 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject IHttpContextAccessor HttpContextAccessor
+@inject UserManager<Graduate.Data.Models.User> UserManager
+@model Graduate.Application.Contracts.Admin.ReportsViewModel
+
+@{
+    var user = HttpContextAccessor.HttpContext?.User;
+    bool isAdmin = user!.IsInRole("Admin");
+    bool isSuperAdmin = user.IsInRole("SuperAdmin");
+    bool isUser = user.IsInRole("User");
+    bool isTechnician = user.IsInRole("Technician");
+}
+
+@if (Model != null && Model.TotalTechnicians != null)
+{
+    <p>@Model.TotalTechnicians</p>
+}
+else if (Model != null && Model.TotalUsers != null)
+{
+    <p>لا توجد بيانات للعرض.</p>
+}
+
+else
+{
+    <p>لا توجد بيانات للعرض.</p>
+}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container-fluid">
+    <div class="row">
+      
+        <div class="col-md-2 bg-dark text-white p-3">
+            <div class="mb-4 text-center">
+                <h5>@UserManager.GetUserName(user)</h5>
+                <p class="small">@UserManager.GetUserAsync(user).Result?.Email</p>
+            </div>
+
+            <ul class="nav flex-column">
+                <li class="nav-item"><a href="/Home/Dashboard" class="nav-link text-white">🏠 الرئيسية</a></li>
+
+                @if (isSuperAdmin)
+                {
+                    <li class="nav-item"><a href="/SuperAdmin/AdminList" class="nav-link text-white">👥 إدارة المسؤولين</a></li>
+                    <li class="nav-item"><a href="/SuperAdmin/ViewReports" class="nav-link text-white">📊 عرض التقارير</a></li>
+                    <li class="nav-item"><a href="/SuperAdmin/ActivityMonitor" class="nav-link text-white">🛠️ مراقبة النشاطات</a></li>
+                }
+
+                @if (isAdmin)
+                {
+                    <li class="nav-item"><a href="/Job/Create" class="nav-link text-white">➕ إضافة وظيفة</a></li>
+                    <li class="nav-item"><a href="/Review" class="nav-link text-white">⭐ عرض التقييمات</a></li>
+                }
+
+                @if (isUser)
+                {
+                    <li class="nav-item"><a href="/Job/Apply" class="nav-link text-white">📄 تقديم طلب</a></li>
+                    <li class="nav-item"><a href="/Job/MyRequests" class="nav-link text-white">📜 الطلبات السابقة</a></li>
+                }
+
+                @if (isTechnician)
+                {
+                    <li class="nav-item"><a href="/Job/MyJobs" class="nav-link text-white">🧰 وظائفك</a></li>
+                    <li class="nav-item"><a href="/Technician/Profile" class="nav-link text-white">⚙️ بياناتك</a></li>
+                }
+            </ul>
+        </div>
+  
+        <div class="col-md-10 p-4">
+            <h3>📊 الإحصائيات</h3>
+            <div class="row mb-4">
+                <div class="col">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5>عدد الوظائف</h5>
+                            <h3>@Model.TotalJobs</h3> 
+                        </div>
+                    </div>
+                </div>
+              
+                <div class="col">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5>عدد المستخدمين</h5>
+                            <h3>@Model.TotalUsers</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5>عدد الفنيين</h5>
+                            <h3>@Model.TotalTechnicians</h3>
+                        </div>
+                    </div> 
+                </div>
+                <div class="col">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5>عدد الطلبات</h5>
+                            <h3>@Model.TotalRequests</h3>
+                        </div>
+                    </div>
+                    </div>
+                <div class="col">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5>عدد التقييمات</h5>
+                            <h3>@Model.TotalReviews</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-4">
+                    <div class="card-header bg-primary text-white">
+                        الرسم البياني للإحصائيات
+                    </div>
+                    <div class="card-body">
+                        <canvas id="jobChart" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('jobChart').getContext('2d');
+    const dashboardChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['المستخدمين', 'الوظائف', 'الطلبات', 'التقييمات', 'الفنيين'],
+            datasets: [{
+                label: 'عدد',
+                data: [
+    @Model.TotalUsers,
+    @Model.TotalJobs,
+    @Model.TotalRequests,
+    @Model.TotalReviews,
+    @Model.TotalTechnicians
+                ],
+                backgroundColor: [
+                    '#007bff',
+                    '#28a745',
+                    '#ffc107',
+                    '#dc3545',
+                    '#17a2b8'
+                ],
+                borderColor: '#ffffff',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
